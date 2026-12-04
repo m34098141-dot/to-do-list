@@ -129,14 +129,14 @@ export default function App() {
         prev.map((task) =>
           task.id === editingTask.id
             ? {
-                ...task,
-                title: data.title,
-                description: data.description,
-                priority: data.priority,
-                dueDate: data.dueDate,
-                status: data.status,
-                updatedAt: now,
-              }
+              ...task,
+              title: data.title,
+              description: data.description,
+              priority: data.priority,
+              dueDate: data.dueDate,
+              status: data.status,
+              updatedAt: now,
+            }
             : task
         )
       );
@@ -162,10 +162,10 @@ export default function App() {
       prev.map((task) =>
         task.id === id
           ? {
-              ...task,
-              status: task.status === 'pending' ? 'completed' : 'pending',
-              updatedAt: now,
-            }
+            ...task,
+            status: task.status === 'pending' ? 'completed' : 'pending',
+            updatedAt: now,
+          }
           : task
       )
     );
@@ -242,8 +242,11 @@ export default function App() {
                 Workspace <span aria-hidden="true">/</span> {VIEW_TITLE[activeFilter]}
               </p>
               <h1 className="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 text-balance">
-                {VIEW_TITLE[activeFilter]}
+                TaskFlow - {VIEW_TITLE[activeFilter]}
               </h1>
+              <p className="mt-2 text-sm text-slate-500">
+                Manage your daily tasks efficiently!
+              </p>
             </div>
 
             <button
@@ -365,9 +368,8 @@ export default function App() {
       <DeleteConfirmModal
         isOpen={isConfirmClearCompleted}
         title="Clear completed tasks?"
-        description={`This will permanently remove ${counts.completed} completed ${
-          counts.completed === 1 ? 'task' : 'tasks'
-        } from your list.`}
+        description={`This will permanently remove ${counts.completed} completed ${counts.completed === 1 ? 'task' : 'tasks'
+          } from your list.`}
         confirmLabel="Clear Completed"
         onCancel={() => setIsConfirmClearCompleted(false)}
         onConfirm={handleConfirmClearCompleted}
